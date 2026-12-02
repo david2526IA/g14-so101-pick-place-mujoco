@@ -1,0 +1,16 @@
+{
+  "semilla": 103,
+  "condicion": "gemelos",
+  "clase": "azul",
+  "metodo": "dos_revisiones",
+  "exito": false,
+  "abstencion": true,
+  "motivo": "objetivo_ambiguo",
+  "duracion_sim_s": 0.0,
+  "error_recogida_inicial_mm": null,
+  "error_deposito_mm": null,
+  "elevacion_mm": null,
+  "movimiento_otra_pieza_mm": null,
+  "revisiones": 0,
+  "ms_percepcion": 22.329985000396846
+}

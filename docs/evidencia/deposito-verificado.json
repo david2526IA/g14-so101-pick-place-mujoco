@@ -1,0 +1,16 @@
+{
+  "semilla": 103,
+  "condicion": "desplazamiento_tardio",
+  "clase": "azul",
+  "metodo": "dos_revisiones",
+  "exito": true,
+  "abstencion": false,
+  "motivo": "",
+  "duracion_sim_s": 11.100000000000376,
+  "error_recogida_inicial_mm": 0.010893546685764881,
+  "error_deposito_mm": 4.32,
+  "elevacion_mm": 77.62,
+  "movimiento_otra_pieza_mm": 0.15,
+  "revisiones": 2,
+  "ms_percepcion": 31.823845001781592
+}

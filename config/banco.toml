@@ -1,0 +1,4 @@
+desarrollo = [14, 29]
+reserva = [103, 107, 131, 137, 149, 167]
+condiciones = ["nominal", "desplazamiento", "desplazamiento_tardio", "gemelos"]
+clases = ["azul", "naranja"]

@@ -1,0 +1,70 @@
+{
+  "particion": "reserva",
+  "ciclos": 96,
+  "resultados": {
+    "nominal": {
+      "una_imagen": {
+        "ensayos": 12,
+        "depositos": 12,
+        "abstenciones": 0,
+        "abstenciones_sin_movimiento": 0,
+        "error_deposito_mediana_mm": 4.545
+      },
+      "dos_revisiones": {
+        "ensayos": 12,
+        "depositos": 12,
+        "abstenciones": 0,
+        "abstenciones_sin_movimiento": 0,
+        "error_deposito_mediana_mm": 4.550000000000001
+      }
+    },
+    "desplazamiento": {
+      "una_imagen": {
+        "ensayos": 12,
+        "depositos": 0,
+        "abstenciones": 0,
+        "abstenciones_sin_movimiento": 0,
+        "error_deposito_mediana_mm": null
+      },
+      "dos_revisiones": {
+        "ensayos": 12,
+        "depositos": 12,
+        "abstenciones": 0,
+        "abstenciones_sin_movimiento": 0,
+        "error_deposito_mediana_mm": 4.66
+      }
+    },
+    "desplazamiento_tardio": {
+      "una_imagen": {
+        "ensayos": 12,
+        "depositos": 0,
+        "abstenciones": 0,
+        "abstenciones_sin_movimiento": 0,
+        "error_deposito_mediana_mm": null
+      },
+      "dos_revisiones": {
+        "ensayos": 12,
+        "depositos": 12,
+        "abstenciones": 0,
+        "abstenciones_sin_movimiento": 0,
+        "error_deposito_mediana_mm": 4.66
+      }
+    },
+    "gemelos": {
+      "una_imagen": {
+        "ensayos": 12,
+        "depositos": 0,
+        "abstenciones": 12,
+        "abstenciones_sin_movimiento": 12,
+        "error_deposito_mediana_mm": null
+      },
+      "dos_revisiones": {
+        "ensayos": 12,
+        "depositos": 0,
+        "abstenciones": 12,
+        "abstenciones_sin_movimiento": 12,
+        "error_deposito_mediana_mm": null
+      }
+    }
+  }
+}
