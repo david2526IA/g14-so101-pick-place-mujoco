@@ -7,9 +7,10 @@ from pathlib import Path
 from statistics import median
 from time import perf_counter
 from tomllib import load
+from unicodedata import normalize
 
 import numpy as np
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFont
 from seguimiento.manipulacion import MODELOS, PIEZAS, Celda, Medicion, puntuar_ciclo
 
 from .control import RechazoVisual, detectar, revisar
@@ -29,7 +30,12 @@ def _imagen(celda: Celda, ruta: Path, texto: str, mascara: np.ndarray | None = N
         imagen = Image.fromarray(tinta)
     dibujo = ImageDraw.Draw(imagen)
     dibujo.rectangle((0, 0, imagen.width, 31), fill=(18, 30, 43))
-    dibujo.text((12, 8), texto, fill=(232, 241, 252), font_size=16)
+    try:
+        fuente = ImageFont.truetype("DejaVuSans.ttf", 16)
+    except OSError:
+        fuente = ImageFont.load_default(size=16)
+        texto = normalize("NFKD", texto.replace("·", "-")).encode("ascii", "ignore").decode("ascii")
+    dibujo.text((12, 6), texto, fill=(232, 241, 252), font=fuente)
     imagen.save(ruta)
 
 
