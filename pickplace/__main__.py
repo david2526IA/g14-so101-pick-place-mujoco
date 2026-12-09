@@ -1,58 +1,73 @@
-"""Comandos de evaluación y reproducción de G14 en el simulador."""
+"""Línea de órdenes de la estación simulada G14."""
 
 import argparse
 import json
-import os
-import sys
 from pathlib import Path
 
-REV_G10 = "c88ba57e9e86404ab9654df3a5f6f6ac34230bdd"
+from .ajustes import BASE, CLASES, CONDICIONES, METODOS, PESOS, activar_base
 
 
 def main() -> None:
-    """Valida la ubicación de G10 y ejecuta el banco desde una terminal."""
+    """Despacha demostraciones, entrenamiento, evaluación y consola."""
     cli = argparse.ArgumentParser(description="G14 · Recogida y depósito autónomos")
-    cli.add_argument(
-        "--g10", type=Path, required=True, help=f"Checkout de G10 con la versión {REV_G10[:7]}"
-    )
+    cli.add_argument("--g10", type=Path, default=BASE, help="Ubicación de la bancada compatible")
+    cli.add_argument("--pesos", type=Path, default=PESOS, help="Parámetros de la política aprendida")
     ordenes = cli.add_subparsers(dest="orden", required=True)
     evaluar = ordenes.add_parser("banco", help="Ejecutar la comparación pareada")
     evaluar.add_argument("--particion", choices=["desarrollo", "reserva"], default="reserva")
     evaluar.add_argument("--salida", type=Path, default=Path("salidas/reserva"))
+    evaluar.add_argument("--reducido", action="store_true", help="Ejecutar una prueba corta")
+    entrenar = ordenes.add_parser("entrenar", help="Generar demostraciones y ajustar la política")
+    entrenar.add_argument("--salida", type=Path, default=Path("salidas/entrenamiento"))
     ciclo = ordenes.add_parser("ciclo", help="Ordenar al brazo que recoja una pieza por su color")
-    ciclo.add_argument("clase", choices=["azul", "naranja"])
-    ciclo.add_argument(
-        "--condicion",
-        choices=["nominal", "desplazamiento", "desplazamiento_tardio", "gemelos"],
-        default="nominal",
-    )
-    ciclo.add_argument("--metodo", choices=["una_imagen", "dos_revisiones"], default="dos_revisiones")
+    ciclo.add_argument("clase", choices=CLASES)
+    ciclo.add_argument("--condicion", choices=CONDICIONES, default="nominal")
+    ciclo.add_argument("--metodo", choices=METODOS, default="dos_revisiones")
     ciclo.add_argument("--semilla", type=int, default=103)
     ciclo.add_argument("--salida", type=Path, default=Path("salidas/ciclo"))
+    web = ordenes.add_parser("servir", help="Abrir la consola en localhost")
+    web.add_argument("--puerto", type=int, default=8744)
+    web.add_argument("--salida", type=Path, default=Path("salidas/consola"))
     args = cli.parse_args()
-    base = args.g10.resolve()
-    if not (base / "seguimiento/manipulacion.py").is_file() or not (base / "modelos/so101").is_dir():
-        cli.error("La carpeta de G10 debe incluir su código y los modelos del SO-101")
-    os.environ.setdefault("MUJOCO_GL", "egl")
-    sys.path.insert(0, str(base))
     try:
-        from seguimiento.manipulacion import MODELOS, Celda
+        base = activar_base(args.g10)
+        from .banco import abrir_celda, banco, intento
+        from .politica import Politica
 
-        from .banco import banco, intento
+        if args.orden == "entrenar":
+            from .entrenar import entrenar
 
-        if args.orden == "banco":
-            resultado = banco(base, args.salida, args.particion)
+            resultado = entrenar(base, args.salida)
+        elif args.orden == "servir":
+            import uvicorn
+
+            from .web import crear_aplicacion
+
+            aplicacion = crear_aplicacion(base, args.salida, Politica.cargar(args.pesos))
+            uvicorn.run(aplicacion, host="127.0.0.1", port=args.puerto)
+            return
+        elif args.orden == "banco":
+            resultado = banco(
+                base, args.salida, args.particion, Politica.cargar(args.pesos), reducido=args.reducido
+            )
         else:
-            celda = Celda(base / MODELOS["so101"])
-            try:
+            if args.semilla < 0:
+                cli.error("La semilla debe ser positiva o cero")
+            politica = Politica.cargar(args.pesos) if args.metodo == "aprendida" else None
+            with abrir_celda(base, args.condicion) as (celda, lado):
                 resultado = intento(
-                    celda, args.semilla, args.condicion, args.clase, args.metodo, args.salida
+                    celda,
+                    args.semilla,
+                    args.condicion,
+                    args.clase,
+                    args.metodo,
+                    args.salida,
+                    lado_mm=lado,
+                    politica=politica,
                 )
-                (args.salida / "resultado.json").write_text(
-                    json.dumps(resultado, indent=2) + "\n", encoding="utf-8"
-                )
-            finally:
-                celda.cerrar()
+            (args.salida / "resultado.json").write_text(
+                json.dumps(resultado, indent=2) + "\n", encoding="utf-8"
+            )
         print(json.dumps(resultado, indent=2, ensure_ascii=False))
         print(args.salida.resolve())
     except (ImportError, OSError, ValueError) as error:

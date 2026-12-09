@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>G14 · Estación de recogida</title>
+  <link rel="stylesheet" href="/recursos/estilo.css">
+  <script defer src="/recursos/consola.js"></script>
+</head>
+<body>
+  <header><span>BRAVO ROBOTS / G14</span><a href="#banco">Resultados del banco ↓</a></header>
+  <main>
+    <div class="intro">
+      <div><h1>Estación de<br>recogida<span>.</span></h1><p>Simulación de un SO-101 con cámara cenital y verificación de depósito.</p></div>
+      <dl><div><dt>Fase</dt><dd id="fase">En espera</dd></div><div><dt>Tiempo simulado</dt><dd id="tiempo">0,00 s</dd></div></dl>
+    </div>
+    <section class="estacion" aria-label="Ciclo de recogida">
+      <div class="visor">
+        <p id="espera">Inicia un ciclo para ver la cámara y el brazo.</p>
+        <img id="imagen" alt="Observación actual de la celda simulada" hidden>
+      </div>
+      <form id="orden">
+        <h2>Orden de recogida</h2>
+        <label>Pieza <select name="clase"><option value="azul">Azul</option><option value="naranja">Naranja</option></select></label>
+        <label>Escenario <select name="condicion">
+          <option value="nominal">Nominal</option><option value="desplazamiento">Desplazamiento temprano</option>
+          <option value="desplazamiento_tardio" selected>Desplazamiento tardío</option><option value="gemelos">Piezas gemelas</option>
+          <option value="luz_baja">Luz baja</option><option value="cubo_27">Cubo de 27 mm</option>
+          <option value="cubo_33">Cubo de 33 mm</option><option value="rectangular">Pieza rectangular</option>
+          <option value="perdida_visual">Pérdida de cámara</option>
+        </select></label>
+        <label>Método <select name="metodo">
+          <option value="una_imagen">Una imagen</option><option value="dos_revisiones" selected>Dos revisiones clásicas</option>
+          <option value="aprendida">Política aprendida</option>
+        </select></label>
+        <label>Ritmo <select name="rapidez"><option value="1">Tiempo de simulación</option><option value="4">4×</option></select></label>
+        <div class="acciones"><button id="iniciar" type="submit">Iniciar ciclo</button><button id="parar" type="button" disabled>Detener</button></div>
+        <p id="mensaje" role="status">Listo para iniciar.</p>
+        <a id="descarga" hidden download="g14-resultado.json">Descargar registro ↓</a>
+      </form>
+    </section>
+    <div class="analisis">
+      <section id="banco"><h2>Comparación por escenario</h2>
+        <p id="descripcion-banco">Cargando la evaluación de reserva…</p>
+        <div class="tabla"><table><thead><tr><th>Escenario</th><th>Una imagen</th><th>Dos revisiones</th><th>Aprendida</th></tr></thead><tbody id="resultados"></tbody></table></div>
+      </section>
+      <section><h2>Historial de ciclos</h2><ol id="historial"></ol><p id="vacio">Aún no hay ciclos.</p></section>
+    </div>
+  </main>
+  <footer>G14 · Banco de simulación MuJoCo</footer>
+</body>
+</html>

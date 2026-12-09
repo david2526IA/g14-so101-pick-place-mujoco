@@ -16,6 +16,9 @@ from seguimiento.correccion import (
 
 TONO_HSV = {"azul": 110, "naranja": 10}
 AREA_ESTIMADA_PX = 2700
+DISTANCIA_POLITICA_M = 0.010
+LIMITES_X_M = (0.045, 0.115)
+LIMITES_Y_M = (-0.020, 0.107)
 
 
 class CamaraCenital(Protocol):
@@ -40,9 +43,9 @@ class Deteccion:
     mascara: NDArray[np.bool_]
 
 
-def detectar(celda: CamaraCenital, clase: str) -> Deteccion:
+def detectar(celda: CamaraCenital, clase: str, rgb: NDArray[np.uint8] | None = None) -> Deteccion:
     """Reconoce exactamente una respuesta compatible en la zona de recogida."""
-    imagen = celda.imagen()
+    imagen = celda.imagen() if rgb is None else rgb
     binario = pixeles_del_tono(imagen, TONO_HSV[clase]).astype(np.uint8)
     nucleo = np.ones((3, 3), dtype=np.uint8)
     binario = cv2.morphologyEx(binario, cv2.MORPH_CLOSE, nucleo)
@@ -60,11 +63,26 @@ def detectar(celda: CamaraCenital, clase: str) -> Deteccion:
     return validas[0]
 
 
-def revisar(celda: CamaraCenital, clase: str, original: Deteccion) -> Deteccion:
+def revisar(
+    celda: CamaraCenital, clase: str, original: Deteccion, rgb: NDArray[np.uint8] | None = None
+) -> Deteccion:
     """Comprueba que una nueva observación concuerda con la detección inicial."""
-    actual = detectar(celda, clase)
+    actual = detectar(celda, clase, rgb)
     try:
         comprobar_correccion(celda, actual.mascara, original.xy_m, int(original.mascara.sum()))
     except ObservacionInvalida as error:
         raise RechazoVisual("revision_inconsistente") from error
     return actual
+
+
+def validar_consigna(xy: NDArray[np.float64], medida: Deteccion) -> NDArray[np.float64]:
+    """Rechaza acciones aprendidas fuera de la zona calibrada o alejadas de la observación."""
+    x, y = xy
+    if not (
+        np.isfinite(xy).all()
+        and LIMITES_X_M[0] <= x <= LIMITES_X_M[1]
+        and LIMITES_Y_M[0] <= y <= LIMITES_Y_M[1]
+        and np.linalg.norm(xy - medida.xy_m) <= DISTANCIA_POLITICA_M
+    ):
+        raise RechazoVisual("accion_fuera_de_envolvente")
+    return xy

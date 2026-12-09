@@ -1,0 +1,34 @@
+name: Calidad de G14
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  simulacion:
+    runs-on: ubuntu-latest
+    env:
+      MUJOCO_GL: osmesa
+      LP_NUM_THREADS: "4"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Preparar entorno
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libosmesa6
+          python -m pip install -r requirements-dev.txt
+      - name: Revisar código
+        run: |
+          ruff check .
+          ruff format --check .
+      - name: Ejecutar pruebas y banco corto
+        run: |
+          python -m pytest -q
+          python -m pickplace banco --particion desarrollo --reducido --salida salidas/ci

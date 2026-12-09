@@ -1,6 +1,7 @@
 {
   "particion": "reserva",
-  "ciclos": 96,
+  "casos_pareados": 108,
+  "ciclos": 324,
   "resultados": {
     "nominal": {
       "una_imagen": {
@@ -16,6 +17,13 @@
         "abstenciones": 0,
         "abstenciones_sin_movimiento": 0,
         "error_deposito_mediana_mm": 4.550000000000001
+      },
+      "aprendida": {
+        "ensayos": 12,
+        "depositos": 12,
+        "abstenciones": 0,
+        "abstenciones_sin_movimiento": 0,
+        "error_deposito_mediana_mm": 4.345
       }
     },
     "desplazamiento": {
@@ -32,6 +40,13 @@
         "abstenciones": 0,
         "abstenciones_sin_movimiento": 0,
         "error_deposito_mediana_mm": 4.66
+      },
+      "aprendida": {
+        "ensayos": 12,
+        "depositos": 12,
+        "abstenciones": 0,
+        "abstenciones_sin_movimiento": 0,
+        "error_deposito_mediana_mm": 4.33
       }
     },
     "desplazamiento_tardio": {
@@ -48,6 +63,13 @@
         "abstenciones": 0,
         "abstenciones_sin_movimiento": 0,
         "error_deposito_mediana_mm": 4.66
+      },
+      "aprendida": {
+        "ensayos": 12,
+        "depositos": 12,
+        "abstenciones": 0,
+        "abstenciones_sin_movimiento": 0,
+        "error_deposito_mediana_mm": 4.33
       }
     },
     "gemelos": {
@@ -63,6 +85,128 @@
         "depositos": 0,
         "abstenciones": 12,
         "abstenciones_sin_movimiento": 12,
+        "error_deposito_mediana_mm": null
+      },
+      "aprendida": {
+        "ensayos": 12,
+        "depositos": 0,
+        "abstenciones": 12,
+        "abstenciones_sin_movimiento": 12,
+        "error_deposito_mediana_mm": null
+      }
+    },
+    "luz_baja": {
+      "una_imagen": {
+        "ensayos": 12,
+        "depositos": 12,
+        "abstenciones": 0,
+        "abstenciones_sin_movimiento": 0,
+        "error_deposito_mediana_mm": 4.525
+      },
+      "dos_revisiones": {
+        "ensayos": 12,
+        "depositos": 12,
+        "abstenciones": 0,
+        "abstenciones_sin_movimiento": 0,
+        "error_deposito_mediana_mm": 4.525
+      },
+      "aprendida": {
+        "ensayos": 12,
+        "depositos": 12,
+        "abstenciones": 0,
+        "abstenciones_sin_movimiento": 0,
+        "error_deposito_mediana_mm": 4.34
+      }
+    },
+    "cubo_27": {
+      "una_imagen": {
+        "ensayos": 12,
+        "depositos": 12,
+        "abstenciones": 0,
+        "abstenciones_sin_movimiento": 0,
+        "error_deposito_mediana_mm": 5.795
+      },
+      "dos_revisiones": {
+        "ensayos": 12,
+        "depositos": 12,
+        "abstenciones": 0,
+        "abstenciones_sin_movimiento": 0,
+        "error_deposito_mediana_mm": 5.79
+      },
+      "aprendida": {
+        "ensayos": 12,
+        "depositos": 12,
+        "abstenciones": 0,
+        "abstenciones_sin_movimiento": 0,
+        "error_deposito_mediana_mm": 5.625
+      }
+    },
+    "cubo_33": {
+      "una_imagen": {
+        "ensayos": 12,
+        "depositos": 12,
+        "abstenciones": 0,
+        "abstenciones_sin_movimiento": 0,
+        "error_deposito_mediana_mm": 3.315
+      },
+      "dos_revisiones": {
+        "ensayos": 12,
+        "depositos": 12,
+        "abstenciones": 0,
+        "abstenciones_sin_movimiento": 0,
+        "error_deposito_mediana_mm": 3.34
+      },
+      "aprendida": {
+        "ensayos": 12,
+        "depositos": 12,
+        "abstenciones": 0,
+        "abstenciones_sin_movimiento": 0,
+        "error_deposito_mediana_mm": 3.0
+      }
+    },
+    "rectangular": {
+      "una_imagen": {
+        "ensayos": 12,
+        "depositos": 6,
+        "abstenciones": 0,
+        "abstenciones_sin_movimiento": 0,
+        "error_deposito_mediana_mm": 4.265
+      },
+      "dos_revisiones": {
+        "ensayos": 12,
+        "depositos": 6,
+        "abstenciones": 0,
+        "abstenciones_sin_movimiento": 0,
+        "error_deposito_mediana_mm": 4.265
+      },
+      "aprendida": {
+        "ensayos": 12,
+        "depositos": 0,
+        "abstenciones": 0,
+        "abstenciones_sin_movimiento": 0,
+        "error_deposito_mediana_mm": null
+      }
+    },
+    "perdida_visual": {
+      "una_imagen": {
+        "ensayos": 12,
+        "depositos": 12,
+        "abstenciones": 0,
+        "abstenciones_sin_movimiento": 0,
+        "error_deposito_mediana_mm": 4.545
+      },
+      "dos_revisiones": {
+        "ensayos": 12,
+        "depositos": 0,
+        "abstenciones": 12,
+        "abstenciones_sin_movimiento": 0,
+        "error_deposito_mediana_mm": null
+      },
+      "aprendida": {
+        "ensayos": 12,
+        "depositos": 0,
+        "abstenciones": 12,
+        "abstenciones_sin_movimiento": 0,
         "error_deposito_mediana_mm": null
       }
     }

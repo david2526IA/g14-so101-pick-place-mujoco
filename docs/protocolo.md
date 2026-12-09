@@ -1,20 +1,31 @@
-# Recogida autónoma en MuJoCo
+# Protocolo G14
 
-Un comando pide una pieza azul o naranja. La cámara cenital toma una imagen real del
-simulador. El sistema proyecta al plano de recogida los componentes compatibles por color,
-rechaza cero o varias respuestas y, con una única respuesta plausible, envía XY al ciclo
-clásico de G10. La confirmación posterior observa de nuevo antes de bajar la pinza.
+La orden pide un bloque azul o naranja. La cámara cenital alimenta un detector de
+componentes por color. Cero o varias respuestas terminan en abstención. La bancada
+simulada exige contacto de ambos dedos, una elevación mínima de 25 mm, apoyo y
+liberación, error de depósito de hasta 12 mm y movimiento del vecino de hasta 2 mm.
 
-- Métodos pareados: **una imagen** y **dos revisiones** durante la aproximación. Ambos arrancan
-  con la misma imagen, usan el mismo brazo y heredan los límites del ciclo de G10.
-- Partición de reserva: seis posiciones iniciales por clase, con variación de ±5 mm en XY y
-  ±6° en orientación, en cuatro condiciones. El cubo se desplaza 13 mm en Y tras 0,25 s o
-  0,40 s de aproximación en las condiciones correspondientes. En gemelos, los dos cubos son azules.
-- En la reserva hay 48 pares. En 36 se espera depósito y en 12 se espera detenerse antes de
-  un movimiento si el objetivo no está presente o es indistinguible.
-- El éxito físico en simulación sigue el criterio de G10: contacto de ambos dedos, elevación
-  de al menos 25 mm, apoyo y liberación, error de depósito de hasta 12 mm y movimiento
-  del vecino de hasta 2 mm. Las poses verdaderas se consultan solo para puntuar y generar las
-  perturbaciones. Se registran duración de simulación, error final y motivo de rechazo.
-- Esta comparación evalúa percepción y frecuencia de observación con el mismo planificador.
-  La comparación con una política de control aprendida se incorpora como experimento posterior.
+- **Una imagen** estima la consigna XY por proyección pinhole y la conserva hasta el agarre.
+- **Dos revisiones** vuelve a calcular XY a los 0,30 y 0,50 s de aproximación.
+- **Aprendida** sustituye la estimación de XY por un regresor entrenado con demostraciones
+  y observa en los mismos momentos. Comparte detector, envolvente, cinemática
+  inversa y control de la pinza con el método clásico.
+
+La regresión con regularización L2 aprende a convertir 11 rasgos de la máscara y
+el tamaño configurado en la posición XY que conoce un experto simulado. Las semillas
+1000–1015 se usan para obtener ejemplos en los tres tamaños de entrenamiento.
+La evaluación de la reserva usa exclusivamente las seis semillas de
+`config/banco.toml`, aparte de las de desarrollo y entrenamiento.
+
+Cada semilla se aplica a dos órdenes, tres métodos y nueve condiciones. Las dos
+perturbaciones de movimiento desplazan 13 mm al objetivo, en Y, a los 0,25 y 0,40 s.
+Cada escena empieza con ±5 mm en XY y ±6° de giro. Las demás condiciones elevan la
+ambigüedad, reducen la luz, cambian la geometría a cubos de 27 o 33 mm o a una caja
+de 30 × 22,8 × 30 mm, o simulan pérdida de cámara a los 0,40 s. El método de una
+imagen conserva su estimación bajo pérdida, de modo que se reporta su depósito y
+también que continuó sin observación disponible.
+
+Se informan depósitos, abstenciones, motivo, error de destino, duración simulada y
+tiempo de percepción, que incluye renderizado y detección. La verdad del simulador
+se consulta para puntuar y generar demostraciones. La política recibe únicamente
+la máscara, el tamaño configurado y sus parámetros guardados.

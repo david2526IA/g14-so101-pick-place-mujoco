@@ -1,55 +1,60 @@
-# G14 · Recogida y depósito autónomos con SO-101
+# G14 · Recogida autónoma con SO-101 y control visual en MuJoCo
 
 **English summary.** A color command triggers a simulated SO-101 to detect a target,
-plan a pick, optionally refresh its visual estimate and place the object. The
-paired evaluation includes moved targets and visually indistinguishable objects.
+update its grasp point and verify the deposit. The benchmark compares one image,
+two analytic revisions and a learned visual policy under nine paired conditions.
 
-Pide al SO-101 que recoja una pieza **azul** o **naranja**. El brazo recibe la posición
-del objeto que detecta la cámara cenital, hace dos revisiones mientras se acerca y
-lleva el cubo al destino. Si hay varias piezas compatibles o no encuentra la clase,
-el comando termina antes de mover el brazo. Se reutilizan la bancada, los modelos y
-la física de contacto de G10. [Base G10 v0.3.2](https://github.com/david2526IA/sam2-robot-manipulation/releases/tag/v0.3.2)
+La consola permite ordenar una recogida por color y seguir la cámara, la trayectoria
+y el resultado. La solución usa una bancada virtual, dos clases de piezas y una zona
+de destino. Incluye la base del simulador, los pesos y los modelos del brazo.
+[Demostración](docs/evidencia/g14-demostracion.mp4) · [Fases capturadas](docs/evidencia/fases/) ·
+[Archivos editables](diseno/ENCARGO.md)
 
-![Percepción, nueva observación, traslado y depósito del cubo azul en MuJoCo](docs/evidencia/cuatro-fases.webp)
+![Consola del SO-101 después de un depósito verificado en MuJoCo](docs/evidencia/consola-escritorio.png)
 
-## Resultado reservado
+## Resultados
 
-| Condición | Una imagen | Dos revisiones |
-| --- | ---: | ---: |
-| Nominal | 12/12 depósitos | 12/12 depósitos |
-| Desplazamiento de 13 mm a los 0,25 s | 0/12 depósitos | 12/12 depósitos |
-| Desplazamiento de 13 mm a los 0,40 s | 0/12 depósitos | 12/12 depósitos |
-| Dos piezas azules | 12/12 abstenciones | 12/12 abstenciones |
+La reserva contiene **324 intentos y 108 casos pareados**. Las dos estrategias con
+reobservación completaron los **24 de 24 casos** con desplazamientos de 13 mm.
+La imagen única completó 0 de 24. Ambos métodos con reobservación se retiraron
+en los **12 casos con pérdida de cámara**. Los tres se abstuvieron antes de mover el
+brazo en los 12 casos de clase ambigua o ausente.
 
-Son **96 intentos en 48 casos pareados**. Con dos revisiones se completaron los 36
-casos que admitían depósito. El ciclo exitoso duró 11,1 s de simulación. La mediana
-del error final por condición quedó entre 4,55 y 4,66 mm. El comparador usa la misma
-trayectoria con una sola estimación inicial. Ambos se abstuvieron antes de mover
-el brazo si la orden era ambigua o la clase solicitada no estaba presente.
-[Protocolo](docs/protocolo.md) · [CSV](docs/evidencia/ciclos.csv) · [Resumen](docs/evidencia/resumen.json)
+| Método | Depósitos de 108 ensayos | Abstenciones | Error mediano de los depósitos |
+| --- | ---: | ---: | ---: |
+| Una imagen | 66 | 12 | 4,35 mm |
+| Dos revisiones clásicas | 78 | 24 | 4,35 mm |
+| Política aprendida | 72 | 24 | 4,33 mm |
 
-## Reproducción local
+El bloque rectangular expuso el límite del método aprendido. Registró **0 de 12
+depósitos**, frente a **6 de 12** con dos revisiones clásicas. Los dos métodos
+completaron los 24 casos con cubos de 27 y 33 mm. La política aprende dónde recoger
+la pieza y comparte el planificador articular y la pinza con el método clásico.
+[Informe](docs/resultados.md) · [Protocolo](docs/protocolo.md) · [CSV](docs/evidencia/ciclos.csv) ·
+[Gráfica de resultados](docs/evidencia/comparacion.webp)
 
-El argumento `--g10` debe apuntar a G10 v0.3.2 con sus fuentes y el modelo del SO-101
-respetando la atribución original. G14 no necesita los pesos de SAM. En un checkout
-limpio de G10, instala el modelo según su guía. [Instrucciones para los modelos](https://github.com/david2526IA/sam2-robot-manipulation/blob/v0.3.2/diseno/README.md#abrir-la-interfaz)
+## Reproducir
 
 ```bash
 python3.11 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements-dev.txt
-
-python -m pickplace --g10 /ruta/a/g10 ciclo azul --condicion desplazamiento_tardio
-python -m pickplace --g10 /ruta/a/g10 banco
-PYTHONPATH=/ruta/a/g10 python -m pytest -q
+python -m pytest -q
+python -m pickplace servir
 ```
 
-La primera orden guarda las imágenes y el diagnóstico de un ciclo. La segunda crea
-el CSV y el resumen de la reserva. Se probó Python 3.11.15, MuJoCo 3.5.0 y render EGL.
+La consola se abre en [localhost:8744](http://127.0.0.1:8744/). Las imágenes muestran
+la simulación y el registro de cada ejecución queda en `salidas/consola`.
 
-## Fase siguiente
+```bash
+python -m pickplace ciclo azul --metodo aprendida --condicion desplazamiento_tardio
+python -m pickplace banco
+python -m pickplace entrenar
+python -m diseno.evidencia
+```
 
-El banco actual se ejecuta en MuJoCo con el SO-101, dos cubos de 30 mm y un destino fijo.
-La comparación con una política aprendida, la generalización a otros objetos y la
-validación física siguen pendientes. Los desplazamientos deliberados se aplican antes
-del descenso. El ciclo todavía necesita evaluarse frente a perturbaciones posteriores.
+La demostración usa FFmpeg y DejaVu Sans. El banco principal se ejecutó en Linux
+con Python 3.11.15, MuJoCo 3.5.0 y EGL. En Linux puede usarse
+`MUJOCO_GL=osmesa LP_NUM_THREADS=4` con `libosmesa6`.
+[Arquitectura](docs/arquitectura.md) · [Atribuciones](dependencias/README.md) ·
+[Guía de validación física](docs/validacion-fisica.md)
