@@ -1,18 +1,16 @@
-# G14 · Recogida autónoma con SO-101 y control visual en MuJoCo
+# G14 · Simulación de recogida y depósito con SO-101 y control visual en MuJoCo
 
-**Simulación en MuJoCo** · [Guía paso a paso](docs/guia.md) · [Pruebas reproducibles](docs/guia.md#comprobar-la-reserva) · [Galería](docs/evidencia/README.md)
+[Ejecutar la demo](#ejecutar-la-demo-interactiva) · [Ver el vídeo](docs/evidencia/g14-demostracion.mp4) · [Consultar resultados](#resultados) · [Reproducir el experimento](docs/guia.md)
 
-El proyecto responde a una pregunta concreta. Si una pieza se desplaza cuando el brazo ya está en movimiento, ¿cuándo merece la pena volver a mirar? El simulador incluye los pesos, las mallas y los datos de referencia. No se conecta a motores físicos.
+Elige una pieza por su color y observa cómo el brazo la localiza, la recoge y comprueba el depósito. La consola permite mover la pieza durante la aproximación, simular una pérdida de cámara y comparar tres estrategias de control en la misma escena.
 
-**English summary.** A color command triggers a simulated SO-101 to detect a target,
-update its grasp point and verify the deposit. The benchmark compares one image,
-two analytic revisions and a learned visual policy under nine paired conditions.
+**Prueba clave.** Cuando la pieza se desplazó 13 mm, el método de imagen única completó 0 de 24 depósitos. Tanto el control clásico con dos revisiones como la política aprendida completaron 24 de 24. Los resultados corresponden a simulación.
 
-La consola permite ordenar una recogida por color y seguir la cámara, la trayectoria
-y el resultado. La solución usa una bancada virtual, dos clases de piezas y una zona
-de destino. Incluye la base del simulador, los pesos y los modelos del brazo.
-[Demostración](docs/evidencia/g14-demostracion.mp4) · [Fases capturadas](docs/evidencia/fases/) ·
-[Archivos editables](diseno/ENCARGO.md)
+| Entorno probado | Interfaz | Banco de evaluación |
+|---|---|---|
+| Linux · Python 3.11 · MuJoCo 3.5 | Navegador local · puerto 8744 | 108 escenas × 3 métodos · 324 intentos |
+
+Se incluyen los pesos, las mallas del SO-101, los [archivos de diseño](diseno/ENCARGO.md) y la [galería de evidencias](docs/evidencia/README.md). La demo funciona sin robot físico.
 
 ![Consola del SO-101 después de un depósito verificado en MuJoCo](docs/evidencia/consola-escritorio.png)
 
