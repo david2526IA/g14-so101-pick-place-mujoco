@@ -1,5 +1,9 @@
 # G14 · Recogida autónoma con SO-101 y control visual en MuJoCo
 
+**Simulación en MuJoCo** · [Guía paso a paso](docs/guia.md) · [Pruebas reproducibles](docs/guia.md#comprobar-la-reserva) · [Galería](docs/evidencia/README.md)
+
+El proyecto responde a una pregunta concreta. Si una pieza se desplaza cuando el brazo ya está en movimiento, ¿cuándo merece la pena volver a mirar? El simulador incluye los pesos, las mallas y los datos de referencia. No se conecta a motores físicos.
+
 **English summary.** A color command triggers a simulated SO-101 to detect a target,
 update its grasp point and verify the deposit. The benchmark compares one image,
 two analytic revisions and a learned visual policy under nine paired conditions.
@@ -35,10 +39,13 @@ la pieza y comparte el planificador articular y la pinza con el método clásico
 
 ## Reproducir
 
+En Ubuntu instala antes Python 3.11 con venv y la biblioteca de renderizado con `sudo apt-get install libosmesa6`. Si ya dispones de EGL puedes usar `export MUJOCO_GL=egl` en lugar de OSMesa. Ejecuta desde la raíz del repositorio.
+
 ```bash
 python3.11 -m venv .venv
 source .venv/bin/activate
-pip install -r requirements-dev.txt
+python -m pip install -r requirements-dev.txt
+export MUJOCO_GL=osmesa LP_NUM_THREADS=4
 python -m pytest -q
 python -m pickplace servir
 ```
@@ -58,3 +65,9 @@ con Python 3.11.15, MuJoCo 3.5.0 y EGL. En Linux puede usarse
 `MUJOCO_GL=osmesa LP_NUM_THREADS=4` con `libosmesa6`.
 [Arquitectura](docs/arquitectura.md) · [Atribuciones](dependencias/README.md) ·
 [Guía de validación física](docs/validacion-fisica.md)
+
+## Procedencia y colaboración
+
+La [bancada G10 y el modelo SO-101](dependencias/README.md) conservan sus avisos y licencias. Los archivos de simulación, las capturas y los modelos editables se describen en la [galería](docs/evidencia/README.md).
+
+[Cómo contribuir](CONTRIBUTING.md) · [Cambios](CHANGELOG.md) · [Citación](CITATION.cff)
