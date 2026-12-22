@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.0.2 · 22 de diciembre de 2026
+
+- Guía de la demo con renderizado por CPU y acceso a la interfaz local de E1.
+
 ## 1.0.1 · 22 de diciembre de 2026
 
 - Comparación de decisiones por escena y detección de reservas incompletas.

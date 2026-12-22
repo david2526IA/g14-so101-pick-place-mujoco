@@ -16,6 +16,30 @@ de destino. Incluye la base del simulador, los pesos y los modelos del brazo.
 
 ![Consola del SO-101 después de un depósito verificado en MuJoCo](docs/evidencia/consola-escritorio.png)
 
+## Ejecutar la demo interactiva
+
+La consola simula el brazo en tu ordenador y muestra imágenes de la cámara virtual. No requiere conectar un robot ni entrenar un modelo. El entorno probado es Linux con Python 3.11. OSMesa permite renderizar por CPU. En Windows puedes utilizar Ubuntu en WSL2 con Python 3.11 y abrir la dirección local en tu navegador.
+
+Si tienes [uv](https://docs.astral.sh/uv/) y Ubuntu, ejecuta estos comandos. Para instalar con venv y pip consulta [Reproducir](#reproducir).
+
+```bash
+git clone https://github.com/david2526IA/g14-so101-pick-place-mujoco.git
+cd g14-so101-pick-place-mujoco
+sudo apt-get update
+sudo apt-get install -y libosmesa6
+uv venv --python 3.11 .venv
+uv pip install --python .venv/bin/python -r requirements.txt
+MUJOCO_GL=osmesa LP_NUM_THREADS=4 .venv/bin/python -m pickplace servir
+```
+
+Abre [la consola G14](http://127.0.0.1:8744/) con la terminal en marcha. Para terminar pulsa Ctrl+C. Si has descargado el ZIP de GitHub, extrae el contenido y empieza dentro de la carpeta que contiene `requirements.txt`.
+
+1. Elige **Azul**, **Desplazamiento tardío** y **Una imagen**. Pulsa **Iniciar ciclo**. La pieza se mueve 13 mm y el brazo conserva la posición inicial. Observa el fallo de elevación.
+2. Conserva la pieza y el escenario. Cambia a **Política aprendida** y repite. La política revisa la posición dos veces. Compara el resultado en el historial y pulsa **Descargar registro** para guardar el JSON del último intento.
+3. Prueba **Piezas gemelas**. Si hay dos objetivos posibles, el sistema se abstiene. Con **Pérdida de cámara** y **Dos revisiones clásicas** se retira durante la aproximación.
+
+La tabla inferior resume el banco de referencia. El historial corresponde a tus ejecuciones locales. Para estudiar las diferencias y calcular el número de ensayos, abre [E1](https://github.com/david2526IA/e1-evaluacion-robotica) en otra terminal. Cada aplicación funciona por separado.
+
 ## Resultados
 
 La reserva contiene **324 intentos y 108 casos pareados**. Las dos estrategias con
