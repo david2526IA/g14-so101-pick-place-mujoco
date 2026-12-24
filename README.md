@@ -93,3 +93,5 @@ con Python 3.11.15, MuJoCo 3.5.0 y EGL. En Linux puede usarse
 La [bancada G10 y el modelo SO-101](dependencias/README.md) conservan sus avisos y licencias. Los archivos de simulación, las capturas y los modelos editables se describen en la [galería](docs/evidencia/README.md).
 
 [Cómo contribuir](CONTRIBUTING.md) · [Cambios](CHANGELOG.md) · [Citación](CITATION.cff)
+
+**Autor** [David (@david2526IA)](https://github.com/david2526IA)
